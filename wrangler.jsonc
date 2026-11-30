@@ -15,6 +15,9 @@
 	// so non-production branch builds get a shareable link.
 	"workers_dev": false,
 	"preview_urls": true,
+	// Required by `wrangler preview`, which Workers Builds runs for
+	// non-production branches (pull requests).
+	"previews": {},
 	"build": {
 		"command": "npm run build"
 	},
