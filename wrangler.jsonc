@@ -1,0 +1,28 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	// Static site served by Cloudflare Workers static assets (no Worker script).
+	"name": "tracymichau",
+	// Tracy Michau Account
+	"account_id": "5dabf6bf7da0bae026f26b80f52cfe71",
+	"compatibility_date": "2026-11-16",
+	// www is attached so it gets a DNS record and certificate; a zone redirect
+	// rule sends www.tracymichau.com/* to the apex before the Worker runs.
+	"routes": [
+		{ "pattern": "tracymichau.com", "custom_domain": true },
+		{ "pattern": "www.tracymichau.com", "custom_domain": true }
+	],
+	// No public *.workers.dev copy of the site; keep per-version preview URLs
+	// so non-production branch builds get a shareable link.
+	"workers_dev": false,
+	"preview_urls": true,
+	// Required by `wrangler preview`, which Workers Builds runs for
+	// non-production branches (pull requests).
+	"previews": {},
+	"build": {
+		"command": "npm run build"
+	},
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	}
+}
