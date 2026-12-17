@@ -7,10 +7,12 @@
 	"repository": "https://github.com/The-Michaus/website",
 	"author": "Tracy Michau",
 	"license": "MIT",
+	"type": "module",
 	"scripts": {
-		"dev": "vite",
-		"build": "vite build",
-		"preview": "vite preview"
+		"dev": "cf dev",
+		"build": "cf build",
+		"preview": "vite preview",
+		"deploy": "cf deploy"
 	},
 	"dependencies": {
 		"@fortawesome/fontawesome-svg-core": "^7.3.1",
@@ -18,9 +20,11 @@
 		"@fortawesome/free-solid-svg-icons": "^7.3.1"
 	},
 	"devDependencies": {
+		"@cloudflare/vite-plugin": "^2.0.0",
 		"@tailwindcss/vite": "^4.3.5",
+		"cf": "^1.1.0",
 		"tailwindcss": "^4.3.5",
-		"vite": "^8.3.8",
-		"wrangler": "4.163.0"
+		"typescript": "^7.0.2",
+		"vite": "^8.3.8"
 	}
 }
