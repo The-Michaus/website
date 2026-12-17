@@ -3,3 +3,9 @@ node_modules
 parcel-bundle-reports
 dist
 .wrangler
+.cloudflare
+
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
